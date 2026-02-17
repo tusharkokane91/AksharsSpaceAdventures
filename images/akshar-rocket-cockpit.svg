@@ -1,0 +1,172 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 400">
+  <defs>
+    <linearGradient id="cockpitBg" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#2C3E50"/>
+      <stop offset="100%" style="stop-color:#1a252f"/>
+    </linearGradient>
+    <radialGradient id="screenGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" style="stop-color:#4ECDC4;stop-opacity:0.8"/>
+      <stop offset="100%" style="stop-color:#1E90FF;stop-opacity:0.4"/>
+    </radialGradient>
+    <linearGradient id="spaceView" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#0B0B2B"/>
+      <stop offset="100%" style="stop-color:#1a1a4e"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Cockpit Interior Background -->
+  <rect width="500" height="400" fill="url(#cockpitBg)"/>
+
+  <!-- Main Window (space view) -->
+  <rect x="50" y="20" width="400" height="180" rx="20" fill="url(#spaceView)" stroke="#555" stroke-width="5"/>
+
+  <!-- Window frame inner border -->
+  <rect x="55" y="25" width="390" height="170" rx="17" fill="none" stroke="#444" stroke-width="2"/>
+
+  <!-- Stars through window -->
+  <g>
+    <circle cx="100" cy="60" r="2" fill="white"/>
+    <circle cx="150" cy="100" r="1.5" fill="white"/>
+    <circle cx="200" cy="50" r="2" fill="white"/>
+    <circle cx="280" cy="80" r="1.5" fill="white"/>
+    <circle cx="350" cy="55" r="2" fill="white"/>
+    <circle cx="400" cy="120" r="1.5" fill="white"/>
+    <circle cx="120" cy="150" r="1" fill="white"/>
+    <circle cx="320" cy="140" r="1.5" fill="white"/>
+    <circle cx="380" cy="70" r="1" fill="white"/>
+  </g>
+
+  <!-- Moon through window -->
+  <circle cx="380" cy="100" r="45" fill="#E8E4D9"/>
+  <ellipse cx="365" cy="90" rx="10" ry="8" fill="#C9C4B5"/>
+  <ellipse cx="395" cy="110" rx="8" ry="6" fill="#C9C4B5"/>
+  <ellipse cx="375" cy="120" rx="6" ry="4" fill="#C9C4B5"/>
+
+  <!-- Earth through window (partial) -->
+  <circle cx="100" cy="180" r="60" fill="#4A90D9"/>
+  <ellipse cx="90" cy="170" rx="25" ry="15" fill="#3CB371" opacity="0.8"/>
+  <ellipse cx="120" cy="190" rx="15" ry="10" fill="#3CB371" opacity="0.8"/>
+  <ellipse cx="80" cy="150" rx="20" ry="10" fill="white" opacity="0.4"/>
+
+  <!-- Control Panel -->
+  <rect x="30" y="220" width="440" height="170" rx="10" fill="#3D5A6F"/>
+  <rect x="40" y="230" width="420" height="150" rx="8" fill="#2C4251"/>
+
+  <!-- Screen displays -->
+  <!-- Left screen -->
+  <rect x="55" y="245" width="100" height="70" rx="5" fill="#0a1520"/>
+  <rect x="60" y="250" width="90" height="60" rx="3" fill="url(#screenGlow)"/>
+  <text x="105" y="275" font-family="monospace" font-size="10" fill="#00FF00" text-anchor="middle">ALTITUDE</text>
+  <text x="105" y="295" font-family="monospace" font-size="14" fill="#00FF00" text-anchor="middle">384,400 km</text>
+
+  <!-- Center screen (navigation) -->
+  <rect x="175" y="245" width="150" height="70" rx="5" fill="#0a1520"/>
+  <rect x="180" y="250" width="140" height="60" rx="3" fill="#1a2a3a"/>
+  <!-- Grid lines -->
+  <line x1="200" y1="250" x2="200" y2="310" stroke="#1E90FF" stroke-width="0.5" opacity="0.5"/>
+  <line x1="230" y1="250" x2="230" y2="310" stroke="#1E90FF" stroke-width="0.5" opacity="0.5"/>
+  <line x1="260" y1="250" x2="260" y2="310" stroke="#1E90FF" stroke-width="0.5" opacity="0.5"/>
+  <line x1="290" y1="250" x2="290" y2="310" stroke="#1E90FF" stroke-width="0.5" opacity="0.5"/>
+  <line x1="180" y1="270" x2="320" y2="270" stroke="#1E90FF" stroke-width="0.5" opacity="0.5"/>
+  <line x1="180" y1="290" x2="320" y2="290" stroke="#1E90FF" stroke-width="0.5" opacity="0.5"/>
+  <!-- Position dot -->
+  <circle cx="250" cy="280" r="4" fill="#FF4444">
+    <animate attributeName="opacity" values="1;0.3;1" dur="1s" repeatCount="indefinite"/>
+  </circle>
+  <text x="250" y="265" font-family="monospace" font-size="8" fill="#4ECDC4" text-anchor="middle">HEADING: MOON</text>
+
+  <!-- Right screen -->
+  <rect x="345" y="245" width="100" height="70" rx="5" fill="#0a1520"/>
+  <rect x="350" y="250" width="90" height="60" rx="3" fill="url(#screenGlow)"/>
+  <text x="395" y="275" font-family="monospace" font-size="10" fill="#00FF00" text-anchor="middle">FUEL</text>
+  <text x="395" y="295" font-family="monospace" font-size="14" fill="#00FF00" text-anchor="middle">98.2%</text>
+
+  <!-- Buttons row -->
+  <g transform="translate(60, 330)">
+    <circle cx="0" cy="0" r="12" fill="#FF4444"/>
+    <circle cx="0" cy="0" r="10" fill="#FF6666"/>
+    <circle cx="40" cy="0" r="12" fill="#FFD700"/>
+    <circle cx="40" cy="0" r="10" fill="#FFEC8B"/>
+    <circle cx="80" cy="0" r="12" fill="#32CD32"/>
+    <circle cx="80" cy="0" r="10" fill="#7CFC00"/>
+  </g>
+
+  <!-- Joystick -->
+  <ellipse cx="400" cy="355" rx="30" ry="15" fill="#444"/>
+  <rect x="390" y="320" width="20" height="40" rx="5" fill="#666"/>
+  <ellipse cx="400" cy="320" rx="12" ry="8" fill="#FF4444"/>
+
+  <!-- === AKSHAR IN PILOT SEAT === -->
+  <g transform="translate(250, 280)">
+    <!-- Pilot seat back -->
+    <rect x="-50" y="-30" width="100" height="80" rx="10" fill="#8B4513"/>
+    <rect x="-45" y="-25" width="90" height="70" rx="8" fill="#A0522D"/>
+
+    <!-- Akshar's body (white NASA suit) -->
+    <ellipse cx="0" cy="30" rx="35" ry="40" fill="#F5F5F5"/>
+    <!-- Blue stripe on suit -->
+    <rect x="-35" y="20" width="70" height="8" fill="#1E90FF"/>
+    <!-- NASA badge -->
+    <ellipse cx="0" cy="5" rx="18" ry="12" fill="#1E90FF"/>
+    <text x="0" y="9" font-family="Arial" font-size="8" font-weight="bold" fill="white" text-anchor="middle">NASA</text>
+
+    <!-- Arms on controls -->
+    <rect x="-60" y="20" width="30" height="15" rx="7" fill="#F5F5F5"/>
+    <rect x="30" y="20" width="30" height="15" rx="7" fill="#F5F5F5"/>
+    <!-- Gloves -->
+    <ellipse cx="-65" cy="27" rx="10" ry="8" fill="#E8E8E8"/>
+    <ellipse cx="65" cy="27" rx="10" ry="8" fill="#E8E8E8"/>
+
+    <!-- Head -->
+    <ellipse cx="0" cy="-45" rx="28" ry="30" fill="#D4A574"/>
+
+    <!-- Hair - dark wavy like Akshar -->
+    <path d="M-26 -60 Q-22 -82 0 -80 Q22 -82 26 -60 Q18 -70 10 -68 Q0 -75 -10 -68 Q-18 -70 -26 -60" fill="#1a1a1a"/>
+    <path d="M-12 -72 Q0 -78 12 -72" stroke="#2d2d2d" stroke-width="2" fill="none"/>
+    <path d="M0 -78 Q5 -88 2 -83" fill="#1a1a1a"/>
+
+    <!-- Ears -->
+    <ellipse cx="-26" cy="-43" rx="5" ry="8" fill="#D4A574"/>
+    <ellipse cx="26" cy="-43" rx="5" ry="8" fill="#D4A574"/>
+
+    <!-- Headset -->
+    <path d="M-28 -50 Q-35 -65 -28 -75" stroke="#333" stroke-width="4" fill="none"/>
+    <path d="M28 -50 Q35 -65 28 -75" stroke="#333" stroke-width="4" fill="none"/>
+    <path d="M-28 -75 Q0 -90 28 -75" stroke="#333" stroke-width="4" fill="none"/>
+    <!-- Ear pieces -->
+    <ellipse cx="-30" cy="-50" rx="8" ry="10" fill="#444"/>
+    <ellipse cx="30" cy="-50" rx="8" ry="10" fill="#444"/>
+    <!-- Microphone -->
+    <path d="M-25 -45 Q-35 -35 -25 -30" stroke="#333" stroke-width="3" fill="none"/>
+    <ellipse cx="-25" cy="-28" rx="5" ry="4" fill="#444"/>
+
+    <!-- Eyes (focused, looking ahead) -->
+    <ellipse cx="-10" cy="-45" rx="7" ry="8" fill="white"/>
+    <ellipse cx="10" cy="-45" rx="7" ry="8" fill="white"/>
+    <circle cx="-8" cy="-44" r="4" fill="#3D2314"/>
+    <circle cx="12" cy="-44" r="4" fill="#3D2314"/>
+    <circle cx="-10" cy="-46" r="1.5" fill="white"/>
+    <circle cx="10" cy="-46" r="1.5" fill="white"/>
+
+    <!-- Determined eyebrows -->
+    <path d="M-18 -56 Q-10 -58 -3 -55" stroke="#1a1a1a" stroke-width="2" fill="none"/>
+    <path d="M3 -55 Q10 -58 18 -56" stroke="#1a1a1a" stroke-width="2" fill="none"/>
+
+    <!-- Nose -->
+    <ellipse cx="0" cy="-38" rx="3" ry="2.5" fill="#C49462"/>
+
+    <!-- Confident smile -->
+    <path d="M-10 -28 Q0 -20 10 -28" stroke="#8B4513" stroke-width="2" fill="none"/>
+
+    <!-- Rosy cheeks -->
+    <ellipse cx="-16" cy="-35" rx="5" ry="3" fill="#FFB6C1" opacity="0.5"/>
+    <ellipse cx="16" cy="-35" rx="5" ry="3" fill="#FFB6C1" opacity="0.5"/>
+  </g>
+
+  <!-- Speech bubble -->
+  <g transform="translate(50, 150)">
+    <path d="M0 0 L90 0 Q105 0 105 15 L105 40 Q105 55 90 55 L60 55 L70 75 L55 55 L15 55 Q0 55 0 40 L0 15 Q0 0 15 0 Z" fill="white" stroke="#DDD" stroke-width="2"/>
+    <text x="52" y="32" font-family="Comic Sans MS, cursive" font-size="12" fill="#333" text-anchor="middle">3... 2... 1...</text>
+    <text x="52" y="48" font-family="Comic Sans MS, cursive" font-size="11" fill="#FF4444" text-anchor="middle" font-weight="bold">BLAST OFF!</text>
+  </g>
+</svg>

@@ -1,0 +1,183 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500">
+  <defs>
+    <!-- Moon surface gradient -->
+    <linearGradient id="moonGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#E8E4D9"/>
+      <stop offset="100%" style="stop-color:#C9C4B5"/>
+    </linearGradient>
+    <!-- Space background gradient -->
+    <linearGradient id="spaceGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#0B0B2B"/>
+      <stop offset="100%" style="stop-color:#1a1a4e"/>
+    </linearGradient>
+    <!-- Helmet visor gradient -->
+    <linearGradient id="visorGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#87CEEB;stop-opacity:0.6"/>
+      <stop offset="50%" style="stop-color:#5BA3C6;stop-opacity:0.4"/>
+      <stop offset="100%" style="stop-color:#3A8BB5;stop-opacity:0.6"/>
+    </linearGradient>
+    <!-- Suit gradient -->
+    <linearGradient id="suitGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#FFFFFF"/>
+      <stop offset="100%" style="stop-color:#E8E8E8"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Space Background -->
+  <rect width="400" height="500" fill="url(#spaceGrad)"/>
+
+  <!-- Stars -->
+  <circle cx="30" cy="40" r="1.5" fill="white"/>
+  <circle cx="80" cy="70" r="1" fill="white"/>
+  <circle cx="150" cy="30" r="2" fill="white"/>
+  <circle cx="220" cy="55" r="1.5" fill="white"/>
+  <circle cx="300" cy="25" r="1" fill="white"/>
+  <circle cx="350" cy="60" r="2" fill="white"/>
+  <circle cx="370" cy="100" r="1" fill="white"/>
+  <circle cx="50" cy="120" r="1.5" fill="white"/>
+  <circle cx="120" cy="90" r="1" fill="white"/>
+  <circle cx="250" cy="100" r="1.5" fill="white"/>
+  <circle cx="320" cy="140" r="1" fill="white"/>
+  <circle cx="40" cy="180" r="2" fill="white"/>
+  <circle cx="380" cy="170" r="1.5" fill="white"/>
+
+  <!-- Earth in background -->
+  <circle cx="320" cy="80" r="45" fill="#4A90D9"/>
+  <ellipse cx="310" cy="70" rx="20" ry="12" fill="#3CB371" opacity="0.8"/>
+  <ellipse cx="335" cy="90" rx="15" ry="8" fill="#3CB371" opacity="0.8"/>
+  <circle cx="320" cy="80" r="45" fill="white" opacity="0.1"/>
+
+  <!-- Moon Surface -->
+  <ellipse cx="200" cy="520" rx="280" ry="150" fill="url(#moonGrad)"/>
+
+  <!-- Moon craters -->
+  <ellipse cx="80" cy="450" rx="25" ry="10" fill="#B8B4A5"/>
+  <ellipse cx="300" cy="420" rx="35" ry="12" fill="#B8B4A5"/>
+  <ellipse cx="350" cy="470" rx="20" ry="8" fill="#B8B4A5"/>
+  <ellipse cx="150" cy="480" rx="18" ry="7" fill="#B8B4A5"/>
+
+  <!-- Akshar's Shadow on Moon -->
+  <ellipse cx="200" cy="445" rx="55" ry="15" fill="#9E998A" opacity="0.5"/>
+
+  <!-- === AKSHAR IN SPACESUIT === -->
+
+  <!-- Boots -->
+  <ellipse cx="165" cy="435" rx="22" ry="12" fill="#D4D4D4"/>
+  <ellipse cx="235" cy="435" rx="22" ry="12" fill="#D4D4D4"/>
+  <rect x="148" y="400" width="34" height="40" rx="5" fill="#E8E8E8"/>
+  <rect x="218" y="400" width="34" height="40" rx="5" fill="#E8E8E8"/>
+  <!-- Boot blue stripes -->
+  <rect x="148" y="410" width="34" height="8" fill="#1E90FF"/>
+  <rect x="218" y="410" width="34" height="8" fill="#1E90FF"/>
+
+  <!-- Legs -->
+  <rect x="155" y="340" width="30" height="65" rx="10" fill="url(#suitGrad)"/>
+  <rect x="215" y="340" width="30" height="65" rx="10" fill="url(#suitGrad)"/>
+  <!-- Leg blue stripes -->
+  <rect x="155" y="370" width="30" height="6" fill="#1E90FF"/>
+  <rect x="215" y="370" width="30" height="6" fill="#1E90FF"/>
+
+  <!-- Body/Torso -->
+  <ellipse cx="200" cy="310" rx="55" ry="60" fill="url(#suitGrad)"/>
+  <!-- NASA logo area -->
+  <ellipse cx="200" cy="290" rx="25" ry="18" fill="#1E90FF"/>
+  <text x="200" y="295" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="white" text-anchor="middle">NASA</text>
+  <!-- Blue stripe across chest -->
+  <rect x="145" y="310" width="110" height="8" fill="#1E90FF"/>
+
+  <!-- Life support backpack (visible from side) -->
+  <rect x="240" y="260" width="30" height="60" rx="8" fill="#D4D4D4"/>
+  <rect x="245" y="270" width="8" height="15" rx="2" fill="#555"/>
+  <rect x="257" y="270" width="8" height="15" rx="2" fill="#555"/>
+  <circle cx="255" cy="300" r="6" fill="#FF4444"/>
+
+  <!-- Arms -->
+  <!-- Left arm (waving!) -->
+  <g transform="rotate(-45, 145, 280)">
+    <rect x="100" y="260" width="50" height="25" rx="12" fill="url(#suitGrad)"/>
+    <!-- Glove -->
+    <ellipse cx="95" cy="272" rx="18" ry="14" fill="#E8E8E8"/>
+    <rect x="85" y="260" width="8" height="25" rx="4" fill="#E8E8E8"/>
+    <!-- Blue stripe on arm -->
+    <rect x="115" y="260" width="6" height="25" fill="#1E90FF"/>
+  </g>
+
+  <!-- Right arm (thumbs up!) -->
+  <g transform="rotate(20, 255, 280)">
+    <rect x="250" y="270" width="50" height="25" rx="12" fill="url(#suitGrad)"/>
+    <!-- Blue stripe on arm -->
+    <rect x="275" y="270" width="6" height="25" fill="#1E90FF"/>
+    <!-- Glove with thumbs up -->
+    <ellipse cx="305" cy="282" rx="16" ry="14" fill="#E8E8E8"/>
+    <!-- Thumb pointing up -->
+    <rect x="300" y="255" width="10" height="22" rx="5" fill="#E8E8E8"/>
+  </g>
+
+  <!-- Helmet (outer ring) -->
+  <circle cx="200" cy="200" r="60" fill="#FFFFFF" stroke="#D4D4D4" stroke-width="3"/>
+
+  <!-- Helmet visor frame -->
+  <ellipse cx="200" cy="205" rx="48" ry="45" fill="#1E3A5F"/>
+
+  <!-- Helmet visor (transparent blue) -->
+  <ellipse cx="200" cy="205" rx="44" ry="41" fill="url(#visorGrad)"/>
+
+  <!-- === AKSHAR'S FACE (inside helmet) === -->
+
+  <!-- Face shape -->
+  <ellipse cx="200" cy="210" rx="35" ry="38" fill="#D4A574"/>
+
+  <!-- Ears -->
+  <ellipse cx="165" cy="210" rx="6" ry="10" fill="#D4A574"/>
+  <ellipse cx="235" cy="210" rx="6" ry="10" fill="#D4A574"/>
+
+  <!-- Hair - Dark wavy hair like Akshar's -->
+  <path d="M165 185 Q170 160 200 155 Q230 160 235 185 Q230 175 220 178 Q210 172 200 175 Q190 172 180 178 Q170 175 165 185" fill="#1a1a1a"/>
+  <!-- Hair texture/waves -->
+  <path d="M175 175 Q180 168 190 172" stroke="#2d2d2d" stroke-width="2" fill="none"/>
+  <path d="M205 170 Q215 165 225 175" stroke="#2d2d2d" stroke-width="2" fill="none"/>
+  <path d="M185 180 Q195 175 205 180" stroke="#2d2d2d" stroke-width="2" fill="none"/>
+  <!-- Little hair tuft sticking up -->
+  <path d="M200 158 Q205 145 198 150 Q195 145 200 158" fill="#1a1a1a"/>
+
+  <!-- Eyes -->
+  <ellipse cx="185" cy="205" rx="10" ry="11" fill="white"/>
+  <ellipse cx="215" cy="205" rx="10" ry="11" fill="white"/>
+  <!-- Pupils -->
+  <circle cx="187" cy="207" r="6" fill="#3D2314"/>
+  <circle cx="217" cy="207" r="6" fill="#3D2314"/>
+  <!-- Eye sparkle -->
+  <circle cx="184" cy="204" r="2" fill="white"/>
+  <circle cx="214" cy="204" r="2" fill="white"/>
+
+  <!-- Eyebrows -->
+  <path d="M175 193 Q185 189 195 193" stroke="#1a1a1a" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+  <path d="M205 193 Q215 189 225 193" stroke="#1a1a1a" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+
+  <!-- Nose -->
+  <ellipse cx="200" cy="220" rx="4" ry="3" fill="#C49462"/>
+
+  <!-- Big happy smile -->
+  <path d="M185 232 Q200 248 215 232" stroke="#8B4513" stroke-width="3" fill="none" stroke-linecap="round"/>
+  <!-- Smile fill for open mouth -->
+  <path d="M185 232 Q200 248 215 232 Q200 240 185 232" fill="#FF6B6B"/>
+
+  <!-- Rosy cheeks -->
+  <ellipse cx="172" cy="222" rx="8" ry="5" fill="#FFB6C1" opacity="0.6"/>
+  <ellipse cx="228" cy="222" rx="8" ry="5" fill="#FFB6C1" opacity="0.6"/>
+
+  <!-- Helmet reflection/shine -->
+  <ellipse cx="170" cy="175" rx="15" ry="8" fill="white" opacity="0.3" transform="rotate(-20, 170, 175)"/>
+
+  <!-- Speech bubble -->
+  <g transform="translate(280, 120)">
+    <path d="M0 40 L-15 50 L5 50 Q0 60 10 60 L80 60 Q90 60 90 50 L90 10 Q90 0 80 0 L10 0 Q0 0 0 10 Z" fill="white"/>
+    <text x="45" y="35" font-family="Comic Sans MS, cursive" font-size="11" fill="#333" text-anchor="middle">To the Moon!</text>
+  </g>
+
+  <!-- Floating dust particles around boots -->
+  <circle cx="140" cy="445" r="3" fill="#D4D0C1" opacity="0.6"/>
+  <circle cx="260" cy="448" r="2" fill="#D4D0C1" opacity="0.5"/>
+  <circle cx="175" cy="450" r="2.5" fill="#D4D0C1" opacity="0.4"/>
+  <circle cx="225" cy="452" r="2" fill="#D4D0C1" opacity="0.5"/>
+</svg>

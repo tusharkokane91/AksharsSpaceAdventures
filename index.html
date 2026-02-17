@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Akshar's Space Adventure</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/storybook.css">
+</head>
+<body>
+
+<!-- Ambient background canvas (stars / atmosphere) -->
+<canvas id="ambient-canvas"></canvas>
+
+<!-- Loading screen -->
+<div id="loading-screen">
+    <div class="loader-content">
+        <div class="loader-rocket">🚀</div>
+        <div class="loader-stars">✦ ✧ ★ ✧ ✦</div>
+        <h2>Akshar's Space Adventure</h2>
+        <p class="loader-tagline">A bedtime story written with love</p>
+        <div class="loader-bar"><div class="loader-fill"></div></div>
+        <p>Preparing your storybook…</p>
+    </div>
+</div>
+
+<!-- Book container -->
+<div id="book-container">
+    <div id="book">
+
+        <!-- COVER -->
+        <div class="page page-cover" data-scene="cover" data-density="hard">
+            <div class="page-art">
+                <canvas class="scene-canvas" data-bg="cover"></canvas>
+                <div class="page-vignette"></div>
+            </div>
+            <div class="cover-overlay">
+                <div class="cover-badge">A Bedtime Story</div>
+                <h1 class="cover-title">Akshar's<br><span>Space Adventure</span></h1>
+                <p class="cover-subtitle">Written just for you, with love ♥</p>
+                <button class="cover-btn" id="start-btn">
+                    Open the Book
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- PAGE 1: BEDROOM -->
+        <div class="page" data-scene="bedroom">
+            <div class="page-art">
+                <canvas class="scene-canvas" data-bg="bedroom"></canvas>
+                <canvas class="particle-canvas" data-particles="twinkle"></canvas>
+                <div class="page-vignette"></div>
+            </div>
+            <div class="page-text">
+                <p>Every night, little <strong>Akshar</strong> would gaze at the stars through his bedroom window and dream of faraway worlds.</p>
+            </div>
+            <div class="page-number">1</div>
+        </div>
+
+        <!-- PAGE 2: STAR ARRIVES -->
+        <div class="page" data-scene="star">
+            <div class="page-art">
+                <canvas class="scene-canvas" data-bg="star"></canvas>
+                <canvas class="particle-canvas" data-particles="sparkle"></canvas>
+                <div class="page-vignette"></div>
+            </div>
+            <div class="speech-bubble sb-center" data-delay="600">
+                <p>✨ Make a wish, Akshar!</p>
+            </div>
+            <div class="page-text">
+                <p>One magical night, a shimmering star floated right through his window, filling the room with golden light!</p>
+            </div>
+            <div class="page-number">2</div>
+        </div>
+
+        <!-- PAGE 3: JET TRANSFORMS -->
+        <div class="page" data-scene="jet">
+            <div class="page-art">
+                <canvas class="scene-canvas" data-bg="jet"></canvas>
+                <canvas class="particle-canvas" data-particles="magic"></canvas>
+                <div class="page-vignette"></div>
+            </div>
+            <div class="page-text">
+                <p>The star landed on his favorite <strong>red jet</strong> — and the little toy began to glow and <strong>GROW!</strong> Wings stretched wide, engines hummed to life.</p>
+            </div>
+            <div class="page-number">3</div>
+        </div>
+
+        <!-- PAGE 4: COCKPIT -->
+        <div class="page" data-scene="cockpit">
+            <div class="page-art">
+                <canvas class="scene-canvas" data-bg="cockpit"></canvas>
+                <div class="page-vignette"></div>
+            </div>
+            <div class="speech-bubble sb-left" data-delay="500">
+                <p>All systems ready,<br>Captain Akshar!</p>
+                <span class="sb-name">Zyro 🤖</span>
+            </div>
+            <div class="speech-bubble sb-right" data-delay="1000">
+                <p>Can we really fly<br>to the <strong>Moon</strong>?!</p>
+                <span class="sb-name">Akshar 🚀</span>
+            </div>
+            <div class="page-text">
+                <p>Akshar climbed into the cockpit. His robot friend <strong>Zyro</strong> was already checking the controls. Screens flickered to life — <em>altitude, oxygen, energy: all systems GO!</em></p>
+            </div>
+            <div class="page-number">4</div>
+        </div>
+
+        <!-- PAGE 5: LIFTOFF -->
+        <div class="page" data-scene="liftoff">
+            <div class="page-art">
+                <canvas class="scene-canvas" data-bg="liftoff"></canvas>
+                <canvas class="particle-canvas" data-particles="streak"></canvas>
+                <div class="page-vignette"></div>
+            </div>
+            <div class="countdown-overlay" id="countdown">
+                <span class="countdown-num">3</span>
+            </div>
+            <div class="page-text">
+                <p><strong>3… 2… 1… LIFTOFF!</strong> 🚀 Through cotton-candy clouds and past the golden sun — higher and higher until the whole universe sparkled before them!</p>
+            </div>
+            <div class="page-number">5</div>
+        </div>
+
+        <!-- PAGE 6: SPACE FLIGHT -->
+        <div class="page" data-scene="space">
+            <div class="page-art">
+                <canvas class="scene-canvas" data-bg="space"></canvas>
+                <canvas class="particle-canvas" data-particles="stars"></canvas>
+                <div class="page-vignette"></div>
+            </div>
+            <div class="page-text">
+                <p>Space was even more beautiful than he'd ever imagined. Stars sparkled like tiny diamonds, and colorful nebulae swirled like paintings in the sky.</p>
+            </div>
+            <div class="page-number">6</div>
+        </div>
+
+        <!-- PAGE 7: MOON -->
+        <div class="page" data-scene="moon">
+            <div class="page-art">
+                <canvas class="scene-canvas" data-bg="moon"></canvas>
+                <canvas class="particle-canvas" data-particles="dust"></canvas>
+                <div class="page-vignette"></div>
+            </div>
+            <div class="page-text">
+                <p>First stop — the <strong>Moon!</strong> 🌙 Akshar bounced across the silvery dust, leaving tiny footprints that would stay there forever and ever.</p>
+            </div>
+            <div class="page-number">7</div>
+        </div>
+
+        <!-- PAGE 8: ELLIE -->
+        <div class="page" data-scene="ellie">
+            <div class="page-art">
+                <canvas class="scene-canvas" data-bg="ellie"></canvas>
+                <canvas class="particle-canvas" data-particles="twinkle"></canvas>
+                <div class="page-vignette"></div>
+            </div>
+            <div class="speech-bubble sb-right" data-delay="600">
+                <p>Hello there, friend!<br>Want to explore together?</p>
+                <span class="sb-name">Ellie 🐘</span>
+            </div>
+            <div class="page-text">
+                <p>"Hello!" called a friendly voice. It was <strong>Ellie</strong> — the bravest little elephant in all of space, floating on her very own asteroid!</p>
+            </div>
+            <div class="page-number">8</div>
+        </div>
+
+        <!-- PAGE 9: GIGI -->
+        <div class="page" data-scene="gigi">
+            <div class="page-art">
+                <canvas class="scene-canvas" data-bg="gigi"></canvas>
+                <canvas class="particle-canvas" data-particles="sparkle"></canvas>
+                <div class="page-vignette"></div>
+            </div>
+            <div class="speech-bubble sb-left" data-delay="600">
+                <p>The clouds here taste<br>like cotton candy! 🍭</p>
+                <span class="sb-name">Gigi 🦒</span>
+            </div>
+            <div class="page-text">
+                <p>On a planet of sunset colors, they found <strong>Gigi</strong> — a giraffe whose long neck could reach right up and taste the cotton-candy clouds!</p>
+            </div>
+            <div class="page-number">9</div>
+        </div>
+
+        <!-- PAGE 10: RAINBOW NEBULA -->
+        <div class="page" data-scene="nebula">
+            <div class="page-art">
+                <canvas class="scene-canvas" data-bg="nebula"></canvas>
+                <canvas class="particle-canvas" data-particles="rainbow"></canvas>
+                <div class="page-vignette"></div>
+            </div>
+            <div class="page-text">
+                <p>Together, the three friends flew through a magical <strong>rainbow nebula</strong>, laughing and twirling among colors they'd never seen before!</p>
+            </div>
+            <div class="page-number">10</div>
+        </div>
+
+        <!-- PAGE 11: GOODNIGHT -->
+        <div class="page page-last" data-scene="goodnight">
+            <div class="page-art">
+                <canvas class="scene-canvas" data-bg="goodnight"></canvas>
+                <canvas class="particle-canvas" data-particles="firefly"></canvas>
+                <div class="page-vignette"></div>
+            </div>
+            <div class="page-text page-text-final">
+                <p>Back in his cozy bed, Akshar hugged his little red jet and smiled.<br><em>"Goodnight, stars,"</em> he whispered. And somewhere far away, the stars winked back.</p>
+                <div class="the-end">✦ The End ✦</div>
+            </div>
+            <div class="page-number">11</div>
+        </div>
+
+        <!-- BACK COVER -->
+        <div class="page page-cover page-back" data-scene="back" data-density="hard">
+            <div class="page-art">
+                <canvas class="scene-canvas" data-bg="back"></canvas>
+            </div>
+            <div class="back-overlay">
+                <p class="back-quote">"With imagination and good friends,<br>you can go anywhere!"</p>
+                <p class="back-love">Made with ♥ for Akshar</p>
+                <button class="cover-btn" id="restart-btn">
+                    Read Again
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M1 4v6h6M23 20v-6h-6"/><path d="M20.49 9A9 9 0 005.64 5.64L1 10m22 4l-4.64 4.36A9 9 0 013.51 15"/></svg>
+                </button>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<!-- Navigation overlay (arrows for desktop) -->
+<div class="nav-overlay">
+    <button class="nav-arrow nav-prev" id="nav-prev" aria-label="Previous page">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg>
+    </button>
+    <button class="nav-arrow nav-next" id="nav-next" aria-label="Next page">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg>
+    </button>
+</div>
+
+<!-- Page indicator -->
+<div class="page-indicator" id="page-indicator">
+    <span id="current-page-num">Cover</span>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.2/anime.min.js"></script>
+<script src="lib/page-flip.browser.js"></script>
+<script src="js/colors.js?v=4"></script>
+<script src="js/scene-painter.js?v=4"></script>
+<script src="js/characters.js?v=4"></script>
+<script src="js/scenes.js?v=4"></script>
+<script src="js/scenes-space.js?v=4"></script>
+<script src="js/particles.js?v=4"></script>
+<script src="js/engine.js?v=4"></script>
+</body>
+</html>
