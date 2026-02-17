@@ -1,60 +1,53 @@
 # Akshar's Space Adventure — Reverie Prompt File
 # Generate: python scripts/generate.py path/to/this/file.toml
+# Prompts kept under ~70 tokens to avoid CLIP truncation.
 
 [meta]
 style = "pixar-3d"
 model = "sd35-large"
 width = 1024
 height = 1360
-steps = 30
-guidance = 7.5
+steps = 20
+guidance = 4.5
 seed = 42
 output_dir = "images/generated"
 negative = "ugly, deformed, blurry, low quality, watermark, text, words, letters"
 
-# ---- Character shorthand (copy into prompts) ----
-# AKSHAR:  a cute 5-year-old Indian boy with warm brown skin, big expressive dark brown eyes, thick dark wavy hair with a little tuft sticking up, rosy cheeks, wearing an orange NASA spacesuit
-# AKSHAR_PJ: same but wearing star-patterned pajamas
-# ZYRO:    a small friendly white robot companion with rounded body, glowing blue LED eyes, sleek futuristic design
-# ELLIE:   a cute small baby elephant with gray skin, big kind eyes, wearing a transparent space helmet
-# GIGI:    a tall friendly cartoon giraffe with golden-yellow fur and brown spots, big sparkling eyes, wearing a tiny space cap
-
-
 [scenes.cover]
-prompt = """Book cover illustration. A cute 5-year-old Indian boy with warm brown skin, big expressive dark brown eyes, thick dark wavy hair with a little tuft sticking up, rosy cheeks, wearing an orange NASA spacesuit, sitting excitedly inside a bright red rocket ship flying through deep space. A small friendly white robot with glowing blue LED eyes visible through a second window. The rocket has a golden trail of fire behind it. A large luminous moon and blue Earth visible in the background. Stars and colorful nebulae everywhere. A tall friendly giraffe peeking from behind a planet in the corner. Title area at top. Magical, adventurous, wonder-filled."""
+prompt = """Book cover. Indian boy in orange spacesuit inside red rocket in deep space. White robot in second window. Golden fire trail. Moon and Earth behind. Nebulae, stars. Giraffe peeking behind planet."""
 
 [scenes.bedroom]
-prompt = """A cute 5-year-old Indian boy with warm brown skin, big expressive dark brown eyes, thick dark wavy hair with a little tuft sticking up, rosy cheeks, wearing star-patterned pajamas, sitting on a cozy purple bed with star-patterned blankets, gazing through a large bedroom window at a brilliant starry night sky. Warm bedside lamp casting golden light. A small red toy rocket on the shelf. Moonlight streaming through the window creating silver beams across the floor. Cozy, warm, dreamy atmosphere. Bedroom has space-themed decorations, glow-in-the-dark stars on ceiling."""
+prompt = """Indian boy in star pajamas on purple bed, gazing at starry night through window. Golden lamp light. Red toy rocket on shelf. Moonbeams on floor. Glow-in-the-dark stars on ceiling. Cozy dreamy."""
 
 [scenes.star]
-prompt = """A cute 5-year-old Indian boy with warm brown skin, big expressive dark brown eyes, thick dark wavy hair, wearing star-patterned pajamas, standing on his bed reaching up in amazement as a brilliant magical golden star floats through his bedroom window, filling the entire room with warm golden light rays. Sparkles and magic particles swirling everywhere. The star is large, luminous, and has a friendly magical quality. Light beams radiating outward. Pure wonder and magic."""
+prompt = """Indian boy in star pajamas standing on bed, reaching up in amazement. Magical golden star floating through bedroom window. Room filled with warm golden light rays and sparkles. Pure wonder and magic."""
 
 [scenes.jet]
-prompt = """A small red toy rocket on the bedroom floor transforming into a real full-sized gleaming red space rocket in a burst of golden magical energy. A cute 5-year-old Indian boy with warm brown skin, big dark brown eyes, thick dark wavy hair, wearing star-patterned pajamas, watching with mouth open in amazement, hands on cheeks. Energy rings and golden sparkles radiating from the transforming rocket. The room is filled with magical golden light. Dramatic transformation scene."""
+prompt = """Red toy rocket transforming into real space rocket in burst of golden magic. Indian boy in star pajamas watching amazed, hands on cheeks. Golden sparkles and energy rings radiating."""
 
 [scenes.cockpit]
-prompt = """A cute 5-year-old Indian boy with warm brown skin, big expressive dark brown eyes, thick dark wavy hair, wearing an orange NASA spacesuit, sitting in the pilot seat of a futuristic spaceship cockpit, looking excited and determined. A small friendly white robot with rounded body and glowing blue LED eyes standing next to him at a control panel. Large curved windshield showing deep space with Earth and Moon visible. Multiple glowing holographic screens showing altitude, fuel, oxygen readings with blue and green displays. Sci-fi control panels with colorful buttons. Warm interior lighting mixed with cool screen glow."""
+prompt = """Indian boy in orange spacesuit in pilot seat of futuristic cockpit. Small white robot at control panel. Curved windshield showing deep space with Earth. Glowing holographic screens. Colorful sci-fi buttons."""
 
 [scenes.liftoff]
-prompt = """Dramatic liftoff scene. A bright red rocket blasting off from a launchpad into the sky, massive orange and yellow exhaust flames and white smoke billowing below. The sky transitions from deep space black at the top with stars to blue atmosphere to warm sunset orange near the horizon. Fluffy volumetric clouds being pierced by the rocket. Speed lines and motion blur. Cinematic, exciting, powerful moment. View from below looking up."""
+prompt = """Red rocket blasting off from launchpad. Massive orange flames and white smoke. Sky from black space to blue atmosphere to sunset orange. Clouds pierced by rocket. View from below."""
 
 [scenes.space]
-prompt = """The red rocket ship cruising through beautiful deep space. Colorful nebulae in purple, blue, and pink swirling in the background. A ringed planet like Saturn nearby with beautiful ice rings reflecting light. Dense field of twinkling stars. The rocket has a glowing golden trail. Distant galaxies visible. Sense of vast cosmic wonder and beauty. Serene and majestic."""
+prompt = """Red rocket cruising through deep space. Colorful purple and pink nebulae swirling. Ringed planet with ice rings nearby. Dense twinkling stars. Golden trail behind rocket. Vast cosmic wonder."""
 
 [scenes.moon]
-prompt = """A cute 5-year-old Indian boy with warm brown skin, big expressive dark brown eyes, thick dark wavy hair, wearing a full orange NASA spacesuit with helmet, bouncing joyfully on the Moon's surface, arms raised in excitement, floating slightly above the gray lunar ground. Footprints visible in moon dust. Earth visible as a beautiful blue marble in the black sky. The red rocket parked in the background. Craters and rocky terrain. A small white robot hovering nearby. Joyful, triumphant, wondrous."""
+prompt = """Indian boy in orange spacesuit bouncing on Moon, arms raised joyfully. Footprints in dust. Earth as blue marble in sky. Red rocket parked behind. Craters. White robot hovering."""
 
 [scenes.ellie]
-prompt = """A cute 5-year-old Indian boy in an orange spacesuit with helmet meeting a cute small baby elephant with gray skin, big kind eyes, wearing a transparent space helmet, on the surface of a rocky asteroid floating in space. They face each other with friendly expressions. The asteroid has interesting rocky texture with some crystals. Colorful teal and purple nebula in the background. Stars everywhere. The elephant is extending her trunk in a friendly greeting. Heartwarming moment of friendship."""
+prompt = """Indian boy in orange spacesuit meeting cute baby elephant in space helmet on rocky asteroid. Friendly greeting with extended trunk. Crystals on asteroid surface. Teal and purple nebula background. Stars everywhere."""
 
 [scenes.gigi]
-prompt = """A cute 5-year-old Indian boy in an orange spacesuit, a cute baby elephant in a space helmet, and a tall friendly cartoon giraffe with golden-yellow fur and brown spots wearing a tiny space cap, all together on a beautiful alien planet with a gorgeous sunset sky in warm oranges, pinks, and purples. Cotton candy clouds floating above. The planet surface is reddish-orange with interesting rock formations. The giraffe is very tall and looking down at the boy with a warm smile. All three characters happy and friendly. Magical sunset lighting."""
+prompt = """Indian boy, baby elephant in helmet, tall giraffe in space cap. Together on alien planet with sunset sky in orange, pink, purple. Cotton candy clouds. Red rock formations."""
 
 [scenes.nebula]
-prompt = """A cute 5-year-old Indian boy in an orange spacesuit, a cute baby elephant in a space helmet, and a tall giraffe with golden fur wearing a space cap, floating together through a spectacular rainbow-colored nebula in space. Swirling clouds of pink, blue, green, gold, and purple gas. Thousands of twinkling stars. The three friends holding hands and trunk, silhouetted against the brilliant colors. Rainbow sparkles everywhere. Magical, ethereal, breathtaking cosmic beauty. Peak wonder moment."""
+prompt = """Boy, elephant, and giraffe floating together through rainbow nebula. Swirling pink, blue, green, gold, purple gas clouds. Thousands of stars. Three friends holding hands and trunk. Rainbow sparkles. Magical cosmic beauty."""
 
 [scenes.goodnight]
-prompt = """A cute 5-year-old Indian boy with warm brown skin, big dark brown eyes, thick dark wavy hair, wearing star-patterned pajamas, peacefully sleeping in his cozy bed, hugging a small red toy rocket to his chest. Soft moonlight streaming through the bedroom window. Warm purple blanket with stars pattern. Small dreamy smile on his face. Zzz letters floating above. The room is warmly lit by soft moonbeams. Gentle, peaceful, tender. A bedside photo frame showing his space friends. Warm and cozy."""
+prompt = """Indian boy in star pajamas sleeping in cozy bed, hugging red toy rocket. Moonlight through window. Purple star blanket. Dreamy smile. Space friends photo on bedside. Warm tender."""
 
 [scenes.back]
-prompt = """Back cover of a children's book. Deep space background with beautiful purple and blue nebulae. A cute 5-year-old Indian boy in an orange spacesuit, a small white robot with blue LED eyes, a cute baby elephant in a space helmet, and a tall friendly giraffe with golden fur, all together in a group, waving goodbye with big smiles. A trail of golden stardust swirling around them. A large twinkling star above them. Warm, joyful, nostalgic feeling. Perfect ending."""
+prompt = """Back cover. Deep space, purple nebulae. Indian boy, white robot, baby elephant, tall giraffe waving goodbye with smiles. Golden stardust trail. Twinkling star above. Warm joyful ending."""
