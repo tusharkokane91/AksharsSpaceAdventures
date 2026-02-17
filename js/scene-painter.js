@@ -9,6 +9,10 @@
    ═══════════════════════════════════════ */
 
 const ScenePainter = {
+    // Cache for preloaded AI images
+    _imageCache: {},
+    _imageFailed: new Set(),
+
     paint(canvas, sceneName) {
         const ctx = canvas.getContext('2d');
         const dpr = window.devicePixelRatio || 2;
@@ -22,6 +26,39 @@ const ScenePainter = {
         canvas.width  = w * dpr;
         canvas.height = h * dpr;
         ctx.scale(dpr, dpr);
+
+        // Try AI-generated image first, fall back to canvas painting
+        const imgPath = `images/generated/${sceneName}.png`;
+        if (!this._imageFailed.has(sceneName)) {
+            if (this._imageCache[sceneName]) {
+                this._drawImage(ctx, this._imageCache[sceneName], w, h);
+                return;
+            }
+            const img = new Image();
+            img.onload = () => {
+                this._imageCache[sceneName] = img;
+                this._drawImage(ctx, img, w, h);
+            };
+            img.onerror = () => {
+                this._imageFailed.add(sceneName);
+                this._paintCanvas(ctx, sceneName, w, h);
+            };
+            img.src = imgPath;
+            return;
+        }
+
+        this._paintCanvas(ctx, sceneName, w, h);
+    },
+
+    _drawImage(ctx, img, w, h) {
+        // Cover the canvas while preserving aspect ratio (object-fit: cover)
+        const scale = Math.max(w / img.width, h / img.height);
+        const sw = w / scale, sh = h / scale;
+        const sx = (img.width - sw) / 2, sy = (img.height - sh) / 2;
+        ctx.drawImage(img, sx, sy, sw, sh, 0, 0, w, h);
+    },
+
+    _paintCanvas(ctx, sceneName, w, h) {
         const painters = {
             cover: () => this.paintCover(ctx, w, h),
             bedroom: () => this.paintBedroom(ctx, w, h),
