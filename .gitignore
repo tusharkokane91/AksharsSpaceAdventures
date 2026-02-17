@@ -5,5 +5,4 @@ node_modules/
 *.csv
 *.xlsx
 .env
-tools-venv/
 images/generated/
