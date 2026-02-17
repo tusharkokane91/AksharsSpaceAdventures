@@ -3,7 +3,7 @@
 
 [meta]
 style = "pixar-3d"
-model = "sdxl"
+model = "sd35-large"
 width = 1024
 height = 1360
 steps = 30
