@@ -233,9 +233,24 @@ def load_pipeline():
     """Load SDXL pipeline with MPS (Apple Silicon) backend."""
     import torch
     from diffusers import StableDiffusionXLPipeline, DPMSolverMultistepScheduler
+    from huggingface_hub import scan_cache_dir
 
-    print(f"\n📥 Loading model: {MODEL_ID}")
-    print("   (First run downloads ~6.5GB — grab a coffee ☕)\n")
+    # Check if model is cached
+    try:
+        cached = any(
+            repo.repo_id == MODEL_ID
+            for repo in scan_cache_dir().repos
+        )
+    except Exception:
+        cached = False
+
+    if not cached:
+        print(f"\n❌ Model not downloaded yet!")
+        print(f"   Run: python3 tools/download_model.py")
+        print(f"   (one-time ~6.5GB download)")
+        sys.exit(1)
+
+    print(f"\n📥 Loading model from cache: {MODEL_ID}")
 
     pipe = StableDiffusionXLPipeline.from_pretrained(
         MODEL_ID,
