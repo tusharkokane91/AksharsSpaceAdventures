@@ -7,14 +7,14 @@ style = "pixar-3d"
 model = "sd35-large"
 width = 1024
 height = 1360
-steps = 20
+steps = 4
 guidance = 4.5
 seed = 42
 output_dir = "images/generated"
 negative = "ugly, deformed, blurry, low quality, watermark, text, words, letters"
 
 [scenes.cover]
-prompt = """Book cover. Indian boy in orange spacesuit inside red rocket in deep space. White robot in second window. Golden fire trail. Moon and Earth behind. Nebulae, stars. Giraffe peeking behind planet."""
+prompt = """Book cover. Indian boy in orange spacesuit inside red rocket in deep space. White robot in second window. Golden fire trail. Moon and Earth behind. Elephant like Dumbo and Giraffe peeking behind planet."""
 
 [scenes.bedroom]
 prompt = """Indian boy in star pajamas on purple bed, gazing at starry night through window. Golden lamp light. Red toy rocket on shelf. Moonbeams on floor. Glow-in-the-dark stars on ceiling. Cozy dreamy."""

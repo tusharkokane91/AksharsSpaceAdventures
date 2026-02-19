@@ -146,14 +146,82 @@ html, body {
 .page-art {
     position: absolute; inset: 0;
     overflow: hidden; z-index: 1;
+    /* Cosmic gradient fallback when image isn't loaded */
+    background: radial-gradient(ellipse at 30% 20%,
+        #1a1050 0%, #0d0830 40%, #060518 70%, #020108 100%);
 }
 
-.scene-canvas, .particle-canvas {
+/* Pretty loading shimmer while image loads */
+.page-art::before {
+    content: '';
+    position: absolute; inset: 0; z-index: 0;
+    background: linear-gradient(
+        110deg,
+        transparent 20%,
+        rgba(255,213,79,0.03) 40%,
+        rgba(255,213,79,0.06) 50%,
+        rgba(255,213,79,0.03) 60%,
+        transparent 80%
+    );
+    background-size: 200% 100%;
+    animation: shimmer 2.5s ease-in-out infinite;
+}
+@keyframes shimmer {
+    0% { background-position: 200% 0; }
+    100% { background-position: -200% 0; }
+}
+
+/* Hide shimmer once image loads */
+.page-art:has(.scene-img:not(.error):not(.loading)) .scene-img ~ *::before {
+    animation: none;
+}
+
+/* AI-generated scene images — full bleed, cover the page */
+.scene-img {
     position: absolute; inset: 0;
     width: 100%; height: 100%;
+    object-fit: cover;
+    object-position: center top;
+    z-index: 1;
+    opacity: 0;
+    transition: opacity 0.5s ease;
+}
+
+/* Fade in when loaded */
+.scene-img.loaded {
+    opacity: 1;
+}
+
+/* Hide broken images */
+.scene-img.error {
+    display: none;
+}
+
+/* "Coming Soon" indicator for missing images */
+.page-art::after {
+    content: '🚀 Generating...';
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    font-family: 'Fredoka', sans-serif;
+    font-size: 1rem;
+    color: rgba(255,213,79,0.4);
+    letter-spacing: 2px;
+    text-align: center;
+    z-index: 0;
+    pointer-events: none;
+    opacity: 1;
+    transition: opacity 0.5s ease;
+}
+
+/* Hide placeholder when image is loaded */
+.page-art:has(.scene-img.loaded)::after {
+    opacity: 0;
 }
 
 .particle-canvas {
+    position: absolute; inset: 0;
+    width: 100%; height: 100%;
     z-index: 2; pointer-events: none;
 }
 
@@ -292,6 +360,22 @@ html, body {
         rgba(5,3,16,0.85) 40%,
         rgba(5,3,16,0.4) 75%,
         transparent 100%);
+    opacity: 0;
+    transform: translateY(15px);
+    transition: opacity 0.6s ease 0.3s, transform 0.6s ease 0.3s;
+}
+
+/* Show text once page has been visited — persists through PageFlip re-renders */
+.content-visible .page-text {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Cover and back cover text always visible */
+.page-cover .cover-overlay,
+.page-cover .back-overlay {
+    opacity: 1 !important;
+    transform: none !important;
 }
 .page-text p {
     font-size: clamp(0.85rem, 2vw, 1.05rem);
@@ -439,20 +523,9 @@ html, body {
 .nav-arrow:active { transform: scale(0.95); }
 .nav-arrow svg { width: 22px; height: 22px; }
 
-/* ── Page Indicator ── */
+/* ── Page Indicator (hidden - replaced by progress dots) ── */
 .page-indicator {
-    position: fixed; bottom: 12px; left: 50%;
-    transform: translateX(-50%); z-index: 50;
-    font-size: 0.72rem;
-    color: rgba(255,213,79,0.35);
-    font-weight: 600;
-    letter-spacing: 1.5px;
-    font-family: 'Fredoka', sans-serif;
-    background: rgba(10,5,20,0.5);
-    backdrop-filter: blur(8px);
-    padding: 5px 16px;
-    border-radius: 20px;
-    border: 1px solid rgba(255,213,79,0.08);
+    display: none;
 }
 
 /* ── StPageFlip Overrides ── */
@@ -479,4 +552,143 @@ html, body {
 
 @media (max-width: 400px) {
     .nav-overlay { display: none; }
+}
+
+/* ── Top Controls (Fullscreen) ── */
+.top-controls {
+    position: fixed;
+    top: 16px; right: 16px;
+    z-index: 60;
+    display: flex; gap: 10px;
+}
+
+.control-btn {
+    width: 42px; height: 42px;
+    display: flex; align-items: center; justify-content: center;
+    background: rgba(10, 5, 30, 0.6);
+    border: 1.5px solid rgba(255,255,255,0.1);
+    border-radius: 12px;
+    color: rgba(255,255,255,0.5);
+    cursor: pointer;
+    transition: all 0.3s ease;
+    backdrop-filter: blur(10px);
+}
+.control-btn:hover {
+    background: rgba(255,213,79,0.15);
+    border-color: rgba(255,213,79,0.3);
+    color: #ffd54f;
+    transform: scale(1.05);
+}
+.control-btn svg {
+    width: 20px; height: 20px;
+}
+.control-btn .icon-compress { display: none; }
+body.fullscreen .control-btn .icon-expand { display: none; }
+body.fullscreen .control-btn .icon-compress { display: block; }
+
+/* ── Progress Dots ── */
+.progress-dots {
+    position: fixed;
+    bottom: 16px; left: 50%;
+    transform: translateX(-50%);
+    z-index: 55;
+    display: flex; gap: 8px;
+    padding: 8px 16px;
+    background: rgba(10, 5, 30, 0.5);
+    border-radius: 20px;
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255,255,255,0.05);
+}
+
+.dot {
+    width: 10px; height: 10px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.2);
+    border: none;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    padding: 0;
+}
+.dot:hover {
+    background: rgba(255,213,79,0.5);
+    transform: scale(1.2);
+}
+.dot.active {
+    background: #ffd54f;
+    box-shadow: 0 0 10px rgba(255,213,79,0.5);
+    transform: scale(1.1);
+}
+.dot.visited {
+    background: rgba(255,213,79,0.4);
+}
+
+/* First and last dots slightly larger (cover & back) */
+.dot[data-page="0"],
+.dot[data-page="12"] {
+    width: 12px; height: 12px;
+}
+
+/* ── Swipe Hint (Mobile) ── */
+.swipe-hint {
+    position: fixed;
+    bottom: 70px; left: 50%;
+    transform: translateX(-50%);
+    z-index: 100;
+    display: none;
+    align-items: center; gap: 8px;
+    padding: 10px 20px;
+    background: rgba(255,213,79,0.9);
+    color: #3e2723;
+    font-family: 'Fredoka', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 600;
+    border-radius: 25px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+    animation: swipe-bounce 2s ease-in-out infinite;
+    opacity: 0;
+    transition: opacity 0.5s ease;
+}
+.swipe-hint.visible {
+    display: flex;
+    opacity: 1;
+}
+.swipe-hint.fade-out {
+    opacity: 0;
+}
+.swipe-icon {
+    animation: swipe-motion 1.5s ease-in-out infinite;
+}
+@keyframes swipe-bounce {
+    0%, 100% { transform: translateX(-50%) translateY(0); }
+    50% { transform: translateX(-50%) translateY(-5px); }
+}
+@keyframes swipe-motion {
+    0%, 100% { transform: translateX(0); }
+    50% { transform: translateX(10px); }
+}
+
+/* Show swipe hint only on touch devices */
+@media (hover: none) and (pointer: coarse) {
+    .swipe-hint.visible { display: flex; }
+}
+
+/* Hide progress dots on very small screens, show simpler indicator */
+@media (max-width: 500px) {
+    .progress-dots {
+        gap: 5px;
+        padding: 6px 12px;
+    }
+    .dot {
+        width: 8px; height: 8px;
+    }
+    .dot[data-page="0"],
+    .dot[data-page="12"] {
+        width: 10px; height: 10px;
+    }
+    .top-controls {
+        top: 10px; right: 10px;
+    }
+    .control-btn {
+        width: 36px; height: 36px;
+    }
 }

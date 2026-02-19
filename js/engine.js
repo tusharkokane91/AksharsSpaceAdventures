@@ -40,14 +40,12 @@ function initAmbient() {
         ctx.clearRect(0,0,canvas.width,canvas.height);
         const t = Date.now()*0.001;
 
-        // Stars with warm/cool color variation
         stars.forEach(s => {
             const a = s.alpha*(Math.sin(t*s.speed*50+s.phase)*0.35+0.65);
             ctx.fillStyle=`rgba(${s.color},${a})`;
             ctx.beginPath(); ctx.arc(s.x,s.y,s.r,0,Math.PI*2); ctx.fill();
         });
 
-        // Shooting stars
         maybeShootingStar();
         shootingStars = shootingStars.filter(ss => {
             ss.x += ss.vx; ss.y += ss.vy; ss.life -= ss.decay;
@@ -76,7 +74,7 @@ function initAmbient() {
 
 
 /* ═══════════════════════════════════════
-   5. BOOK ENGINE
+   BOOK ENGINE
    ═══════════════════════════════════════ */
 
 const CORNER_SVG = '<svg viewBox="0 0 30 30"><path d="M2 28 Q2 2 28 2" stroke-linecap="round"/><path d="M6 28 Q6 6 28 6" stroke-linecap="round" opacity=".5"/><circle cx="4" cy="4" r="1.5" fill="#ffd54f" opacity=".3"/></svg>';
@@ -95,12 +93,14 @@ function injectPageFrames() {
 let pageFlip = null;
 let currentPage = 0;
 let particleLayers = new Map();
+let visitedPages = new Set([0]);
+let animatedPages = new Set();
 
 function initBook() {
     const bookEl = document.getElementById('book');
     const pages = bookEl.querySelectorAll('.page');
 
-    // Initialize StPageFlip FIRST so pages get their final dimensions
+    // Initialize StPageFlip
     pageFlip = new St.PageFlip(bookEl, {
         width: 550, height: 700, size: 'stretch',
         minWidth: 280, maxWidth: 900, minHeight: 400, maxHeight: 1200,
@@ -113,14 +113,28 @@ function initBook() {
     // Inject decorative golden frames into story pages
     injectPageFrames();
 
-    // Paint scenes AFTER page-flip has laid out pages (so canvases have real dimensions)
-    // Use double-rAF to ensure layout has been fully calculated
-    requestAnimationFrame(() => requestAnimationFrame(() => {
-        document.querySelectorAll('.scene-canvas').forEach(c => {
-            ScenePainter.paint(c, c.dataset.bg);
+    // Handle image loading states for smooth fade-in
+    document.querySelectorAll('.scene-img').forEach(img => {
+        img.classList.add('loading');
+
+        if (img.complete && img.naturalHeight !== 0) {
+            img.classList.remove('loading');
+            img.classList.add('loaded');
+        }
+
+        img.addEventListener('load', () => {
+            img.classList.remove('loading');
+            img.classList.add('loaded');
         });
 
-        // Init particles after layout is stable
+        img.addEventListener('error', () => {
+            img.classList.remove('loading');
+            img.classList.add('error');
+        });
+    });
+
+    // Init particles after layout is stable
+    requestAnimationFrame(() => requestAnimationFrame(() => {
         document.querySelectorAll('.particle-canvas').forEach(c => {
             const layer = new ParticleLayer(c, c.dataset.particles);
             layer.init();
@@ -128,42 +142,168 @@ function initBook() {
         });
 
         activateParticles(0);
+
+        // Mark cover as content-visible immediately
+        const firstPage = document.querySelector('.page');
+        if (firstPage) firstPage.classList.add('content-visible');
     }));
 
+    // Page flip events
     pageFlip.on('flip', (e) => {
         currentPage = e.data;
-        updatePageIndicator();
+        visitedPages.add(currentPage);
+        updateProgressDots();
         activateParticles(currentPage);
+
+        // Animate BOTH pages of the visible spread
+        // With showCover:true — page 0 is cover (single), then 1-2, 3-4, 5-6… spreads
+        const totalPages = pages.length;
         animatePageContent(currentPage);
+        if (currentPage > 0 && currentPage < totalPages - 1) {
+            // Odd page = left side → partner is +1 (right side)
+            // Even page = right side → partner is -1 (left side)
+            const partner = currentPage % 2 === 1 ? currentPage + 1 : currentPage - 1;
+            if (partner >= 0 && partner < totalPages) {
+                animatePageContent(partner);
+            }
+        }
+
+        hideSwipeHint();
     });
 
+    // Navigation buttons
     document.getElementById('start-btn').addEventListener('click', () => pageFlip.flipNext());
     document.getElementById('restart-btn').addEventListener('click', () => pageFlip.flip(0));
     document.getElementById('nav-prev').addEventListener('click', () => pageFlip.flipPrev());
     document.getElementById('nav-next').addEventListener('click', () => pageFlip.flipNext());
 
+    // Keyboard navigation
     document.addEventListener('keydown', (e) => {
         if (e.key === 'ArrowRight' || e.key === ' ') { e.preventDefault(); pageFlip.flipNext(); }
         if (e.key === 'ArrowLeft') { e.preventDefault(); pageFlip.flipPrev(); }
+        if (e.key === 'f' || e.key === 'F') { toggleFullscreen(); }
+        if (e.key === 'Escape' && document.fullscreenElement) { exitFullscreen(); }
     });
 
-    // Repaint canvases on resize (resizing clears canvas buffers)
+    // Re-init particles on resize
     window.addEventListener('resize', () => {
-        document.querySelectorAll('.scene-canvas').forEach(c => {
-            ScenePainter.paint(c, c.dataset.bg);
-        });
         particleLayers.forEach(layer => layer.init());
     });
+
+    // Initialize controls
+    initFullscreenButton();
+    initProgressDots();
+    initSwipeHint();
 }
 
-function updatePageIndicator() {
-    const el = document.getElementById('current-page-num');
-    if (!el) return;
-    const total = document.querySelectorAll('.page').length;
-    if (currentPage === 0) el.textContent = 'Cover';
-    else if (currentPage >= total - 1) el.textContent = 'Back';
-    else el.textContent = `Page ${currentPage} of 11`;
+/* ═══════════════════════════════════════
+   PROGRESS DOTS
+   ═══════════════════════════════════════ */
+
+function initProgressDots() {
+    const dots = document.querySelectorAll('.progress-dots .dot');
+    dots.forEach(dot => {
+        dot.addEventListener('click', () => {
+            const pageNum = parseInt(dot.dataset.page);
+            if (pageFlip && !isNaN(pageNum)) {
+                pageFlip.flip(pageNum);
+            }
+        });
+    });
+    updateProgressDots();
 }
+
+function updateProgressDots() {
+    const dots = document.querySelectorAll('.progress-dots .dot');
+    dots.forEach(dot => {
+        const pageNum = parseInt(dot.dataset.page);
+        dot.classList.remove('active');
+        if (pageNum === currentPage) {
+            dot.classList.add('active');
+        }
+        if (visitedPages.has(pageNum)) {
+            dot.classList.add('visited');
+        }
+    });
+}
+
+/* ═══════════════════════════════════════
+   FULLSCREEN
+   ═══════════════════════════════════════ */
+
+function initFullscreenButton() {
+    const btn = document.getElementById('fullscreen-btn');
+    if (!btn) return;
+
+    btn.addEventListener('click', toggleFullscreen);
+
+    // Listen for fullscreen changes
+    document.addEventListener('fullscreenchange', updateFullscreenUI);
+    document.addEventListener('webkitfullscreenchange', updateFullscreenUI);
+}
+
+function toggleFullscreen() {
+    if (!document.fullscreenElement && !document.webkitFullscreenElement) {
+        enterFullscreen();
+    } else {
+        exitFullscreen();
+    }
+}
+
+function enterFullscreen() {
+    const el = document.documentElement;
+    if (el.requestFullscreen) {
+        el.requestFullscreen();
+    } else if (el.webkitRequestFullscreen) {
+        el.webkitRequestFullscreen();
+    }
+}
+
+function exitFullscreen() {
+    if (document.exitFullscreen) {
+        document.exitFullscreen();
+    } else if (document.webkitExitFullscreen) {
+        document.webkitExitFullscreen();
+    }
+}
+
+function updateFullscreenUI() {
+    if (document.fullscreenElement || document.webkitFullscreenElement) {
+        document.body.classList.add('fullscreen');
+    } else {
+        document.body.classList.remove('fullscreen');
+    }
+}
+
+/* ═══════════════════════════════════════
+   SWIPE HINT (Mobile)
+   ═══════════════════════════════════════ */
+
+function initSwipeHint() {
+    const hint = document.getElementById('swipe-hint');
+    if (!hint) return;
+
+    // Only show on touch devices
+    const isTouchDevice = ('ontouchstart' in window) || (navigator.maxTouchPoints > 0);
+    if (isTouchDevice) {
+        setTimeout(() => {
+            hint.classList.add('visible');
+        }, 2000);
+    }
+}
+
+function hideSwipeHint() {
+    const hint = document.getElementById('swipe-hint');
+    if (!hint) return;
+    hint.classList.add('fade-out');
+    setTimeout(() => {
+        hint.classList.remove('visible');
+    }, 500);
+}
+
+/* ═══════════════════════════════════════
+   PARTICLE SYSTEM
+   ═══════════════════════════════════════ */
 
 function activateParticles(pageIndex) {
     particleLayers.forEach(layer => layer.stop());
@@ -174,54 +314,71 @@ function activateParticles(pageIndex) {
     }
 }
 
+/* ═══════════════════════════════════════
+   PAGE ANIMATIONS
+   ═══════════════════════════════════════ */
+
 function animatePageContent(pageIndex) {
     const pages = document.querySelectorAll('.page');
     const page = pages[pageIndex];
     if (!page) return;
-    const textArea = page.querySelector('.page-text');
-    if (textArea) anime({ targets:textArea, opacity:[0,1], translateY:[15,0], duration:600, delay:300, easing:'easeOutQuad' });
+
+    // Add content-visible class — CSS transition handles text fade-in
+    // Class persists on the DOM element so revisits don't re-animate
+    if (page.classList.contains('content-visible')) return;
+    page.classList.add('content-visible');
+
+    // Speech bubbles use anime.js (they need scale animation)
     page.querySelectorAll('.speech-bubble').forEach(bubble => {
-        const delay = parseInt(bubble.dataset.delay)||500;
-        anime({ targets:bubble, opacity:[0,1], scale:[0.5,1], duration:500, delay, easing:'easeOutBack' });
+        const delay = parseInt(bubble.dataset.delay) || 500;
+        anime({ targets: bubble, opacity: [0, 1], scale: [0.5, 1], duration: 500, delay, easing: 'easeOutBack' });
     });
+
     const theEnd = page.querySelector('.the-end');
-    if (theEnd) anime({ targets:theEnd, opacity:[0,1], scale:[0.7,1], duration:800, delay:800, easing:'easeOutBack' });
-    if (page.dataset.scene === 'liftoff') runCountdown(page);
+    if (theEnd) {
+        anime({ targets: theEnd, opacity: [0, 1], scale: [0.7, 1], duration: 800, delay: 800, easing: 'easeOutBack' });
+    }
+
+    if (page.dataset.scene === 'liftoff') {
+        runCountdown(page);
+    }
 }
 
 function runCountdown(page) {
     const el = page.querySelector('.countdown-num');
     if (!el) return;
-    const nums = ['3','2','1','GO!'];
+    const nums = ['3', '2', '1', 'GO!'];
     let i = 0;
     const iv = setInterval(() => {
         if (i < nums.length) {
             el.textContent = nums[i];
-            anime({ targets:el, opacity:[1, i<3?0.3:1], scale:[2.5,1], duration:750, easing:'easeOutExpo' });
+            anime({ targets: el, opacity: [1, i < 3 ? 0.3 : 1], scale: [2.5, 1], duration: 750, easing: 'easeOutExpo' });
             i++;
         } else {
             clearInterval(iv);
-            anime({ targets:el, opacity:0, duration:400, easing:'easeOutQuad' });
+            anime({ targets: el, opacity: 0, duration: 400, easing: 'easeOutQuad' });
         }
     }, 850);
 }
 
-
 /* ═══════════════════════════════════════
-   6. LOADING + INIT
+   LOADING + INIT
    ═══════════════════════════════════════ */
 
 function showLoading() {
     const fill = document.querySelector('.loader-fill');
     let progress = 0;
     const iv = setInterval(() => {
-        progress += Math.random()*25+10;
+        progress += Math.random() * 25 + 10;
         if (progress >= 100) {
-            progress = 100; clearInterval(iv);
+            progress = 100;
+            clearInterval(iv);
             fill.style.width = '100%';
-            setTimeout(() => { document.getElementById('loading-screen').classList.add('hidden'); }, 400);
+            setTimeout(() => {
+                document.getElementById('loading-screen').classList.add('hidden');
+            }, 400);
         } else {
-            fill.style.width = progress+'%';
+            fill.style.width = progress + '%';
         }
     }, 200);
 }

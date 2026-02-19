@@ -5,4 +5,18 @@ node_modules/
 *.csv
 *.xlsx
 .env
-images/generated/
+
+# Python
+__pycache__/
+*.py[cod]
+
+# IDE
+.vscode/
+.idea/
+
+# Logs
+*.log
+
+# Test/temp images (keep generated and reference)
+shortlisted/
+images/*.png
